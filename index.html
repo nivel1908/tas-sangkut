@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sangkut — Tas kanvas & kulit jahitan Bandung</title>
+<meta name="description" content="Sangkut membuat ransel, tas selempang, tote, dan dompet dari kanvas 16 oz dan kulit samak nabati. Dijahit tangan di Bandung, garansi jahitan seumur hidup.">
+<meta name="theme-color" content="#1b2350">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --indigo:#1b2350;
+  --indigo-2:#2c3772;
+  --stone:#e4e7e3;
+  --paper:#f5f6f3;
+  --tan:#a8642c;
+  --stitch:#e8c547;
+  --olive:#4f5b3a;
+  --ink:#1a1c22;
+  --muted:#545862;
+  --line:#c5cac4;
+  --serif:"Young Serif",Georgia,serif;
+  --sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --gutter:clamp(16px,4vw,48px);
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--sans)}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--stitch);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--stitch);color:var(--ink);padding:8px 14px;z-index:99;font-weight:700}
+.skip:focus{left:8px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;margin:0}
+h2{font-size:clamp(2rem,5.5vw,3.25rem);letter-spacing:-.01em}
+h3{font-size:1.35rem}
+p{margin:0 0 1em}
+.lede{font-size:1.15rem;color:var(--muted);max-width:34em}
+
+/* stitch: the signature device. A dashed seam = a real seam. */
+.seam{height:0;border:0;border-top:2px dashed var(--stitch);margin:0}
+.seam--tan{border-top-color:var(--tan)}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--indigo);color:var(--paper)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.logo{font-family:var(--serif);font-size:1.5rem;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo svg{width:26px;height:26px}
+.nav{display:none;gap:28px;font-weight:500}
+.nav a{text-decoration:none;opacity:.85}
+.nav a:hover{opacity:1;text-decoration:underline;text-decoration-style:dashed;text-decoration-color:var(--stitch);text-underline-offset:6px}
+@media(min-width:820px){.nav{display:flex}}
+.cart-btn{background:transparent;color:var(--paper);border:2px dashed var(--stitch);border-radius:999px;padding:7px 16px;font:500 .95rem var(--sans);cursor:pointer;display:flex;gap:8px;align-items:center;min-height:44px}
+.cart-btn b{background:var(--stitch);color:var(--ink);border-radius:999px;min-width:24px;height:24px;display:inline-grid;place-items:center;font-size:.8rem}
+.cart-btn.bump b{animation:bump .4s ease}
+@keyframes bump{50%{transform:scale(1.35)}}
+
+/* hero */
+.hero{background:var(--indigo);color:var(--paper);overflow:hidden;position:relative}
+.hero .wrap{display:grid;gap:28px;padding-top:40px;padding-bottom:56px}
+.hero h1{font-size:clamp(2.6rem,10vw,5.6rem);letter-spacing:-.02em;max-width:9.5em}
+.hero p{color:#cfd3e6;max-width:30em;font-size:1.12rem}
+.hero-art{position:relative;max-width:460px;width:100%;justify-self:center}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font:700 1rem var(--sans);text-decoration:none;cursor:pointer;border:2px solid transparent}
+.btn--stitch{background:var(--stitch);color:var(--ink)}
+.btn--stitch:hover{background:#f2d466}
+.btn--ghost{border:2px dashed currentColor;color:inherit;background:transparent}
+.btn--ink{background:var(--indigo);color:var(--paper)}
+.btn--ink:hover{background:var(--indigo-2)}
+.hero-facts{display:flex;flex-wrap:wrap;gap:8px 24px;margin:20px 0 0;padding:0;list-style:none;color:#cfd3e6;font-size:.95rem}
+.hero-facts li{display:flex;gap:8px;align-items:center}
+.hero-facts li::before{content:"";width:14px;border-top:2px dashed var(--stitch)}
+@media(min-width:900px){
+  .hero .wrap{grid-template-columns:1.15fr .85fr;align-items:center;padding-top:72px;padding-bottom:88px}
+}
+/* sewing animation on load */
+.sew{stroke-dasharray:1 0}
+.sew-mask path{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:sew 2.6s cubic-bezier(.55,.1,.35,1) .3s forwards}
+@keyframes sew{to{stroke-dashoffset:0}}
+.needle{animation:needle 2.6s cubic-bezier(.55,.1,.35,1) .3s forwards;offset-path:var(--p);offset-rotate:auto 45deg;opacity:1}
+@keyframes needle{0%{offset-distance:0%}96%{opacity:1}100%{offset-distance:100%;opacity:0}}
+@supports not (offset-path:path("M0 0")){.needle{display:none}}
+
+/* catalog */
+section{padding:72px 0}
+.sec-head{display:grid;gap:12px;margin-bottom:32px}
+@media(min-width:820px){.sec-head{grid-template-columns:1fr 1fr;align-items:end}}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:transparent;font:500 .98rem var(--sans);cursor:pointer;color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.grid{display:grid;gap:36px 24px;grid-template-columns:1fr;list-style:none;margin:0;padding:0}
+@media(min-width:560px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(4,1fr)}}
+.item{display:flex;flex-direction:column}
+.item[hidden]{display:none}
+.swatch-stage{aspect-ratio:4/5;background:var(--stone);display:grid;place-items:center;padding:14%;position:relative}
+.swatch-stage svg{width:100%;height:auto}
+.tag{position:absolute;left:12px;top:12px;background:var(--paper);font-size:.8rem;font-weight:500;padding:3px 10px;border-radius:999px}
+.item h3{margin-top:14px}
+.item .spec{color:var(--muted);font-size:.95rem;margin:4px 0 10px}
+.item .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;gap:8px}
+.price{font-weight:700;font-size:1.08rem}
+.colors{display:flex;gap:6px;margin:0 0 12px}
+.colors button{width:28px;height:28px;border-radius:50%;border:2px solid var(--paper);box-shadow:0 0 0 1.5px var(--line);cursor:pointer;padding:0}
+.colors button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--ink)}
+.add{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;font:700 .92rem var(--sans);cursor:pointer;color:var(--ink)}
+.add:hover{background:var(--ink);color:var(--paper)}
+.add.done{background:var(--olive);border-color:var(--olive);color:var(--paper)}
+
+/* materials */
+.materials{background:var(--stone)}
+.mat-grid{display:grid;gap:40px}
+@media(min-width:820px){.mat-grid{grid-template-columns:repeat(3,1fr)}}
+.mat svg{width:100%;height:120px;margin-bottom:18px}
+.mat h3{margin-bottom:8px}
+.mat p{color:var(--muted)}
+
+/* process: a real sequence, so numbered */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:64px 1fr;gap:16px;padding:24px 0;border-top:2px dashed var(--line)}
+.steps li:last-child{border-bottom:2px dashed var(--line)}
+.steps li::before{content:counter(s);font-family:var(--serif);font-size:2.4rem;line-height:1;color:var(--tan)}
+.steps h3{margin-bottom:6px}
+.steps p{color:var(--muted);margin:0;max-width:38em}
+.steps .time{font-size:.9rem;color:var(--olive);font-weight:700;margin-top:6px;display:block}
+@media(min-width:820px){.proc{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}}
+
+/* care tips */
+.care{background:var(--olive);color:var(--paper)}
+.care .lede{color:#dfe3d4}
+.care-list{display:grid;gap:16px;margin-top:32px}
+@media(min-width:820px){.care-list{grid-template-columns:repeat(2,1fr)}}
+.care-card{border:2px dashed rgba(232,197,71,.7);border-radius:14px;padding:22px}
+.care-card h3{font-size:1.2rem;margin-bottom:8px}
+.care-card p{margin:0;color:#e9ecdf}
+.care-card .dont{display:block;margin-top:10px;font-size:.95rem;color:var(--stitch)}
+
+/* reviews */
+.quotes{display:grid;gap:28px}
+@media(min-width:820px){.quotes{grid-template-columns:repeat(3,1fr)}}
+blockquote{margin:0;padding:0 0 0 18px;border-left:3px solid var(--tan)}
+blockquote p{font-family:var(--serif);font-size:1.2rem;line-height:1.4}
+blockquote footer{color:var(--muted);font-size:.95rem}
+
+/* faq */
+.faq details{border-top:2px dashed var(--line);padding:6px 0}
+.faq details:last-child{border-bottom:2px dashed var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:16px 40px 16px 0;font-weight:700;font-size:1.08rem;position:relative;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:10px;font-family:var(--serif);font-size:1.7rem;color:var(--tan);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--muted);max-width:42em;padding-bottom:8px}
+@media(min-width:820px){.faq-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}}
+
+/* visit + footer */
+.visit{background:var(--indigo);color:var(--paper)}
+.visit .wrap{display:grid;gap:32px}
+@media(min-width:820px){.visit .wrap{grid-template-columns:1.2fr .8fr;align-items:start}}
+.visit dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 20px;color:#cfd3e6}
+.visit dt{font-weight:700;color:var(--paper)}
+.visit dd{margin:0}
+footer.foot{background:var(--ink);color:#a9adb8;font-size:.92rem;padding:28px 0}
+footer.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+/* cart dialog */
+dialog.cart{border:0;padding:0;margin:0 0 0 auto;height:100%;max-height:100%;width:min(420px,100%);background:var(--paper);color:var(--ink)}
+dialog.cart::backdrop{background:rgba(27,35,80,.55)}
+dialog.cart[open]{animation:slide .28s ease-out}
+@keyframes slide{from{transform:translateX(40px);opacity:0}}
+.cart-in{display:flex;flex-direction:column;height:100%;padding:20px var(--gutter)}
+.cart-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:2px dashed var(--stitch)}
+.x{width:44px;height:44px;border:0;background:transparent;font-size:1.8rem;cursor:pointer;color:var(--ink)}
+.cart-list{list-style:none;margin:0;padding:12px 0;overflow:auto;flex:1}
+.cart-list li{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.cart-list .nm{font-weight:700}
+.cart-list .meta{color:var(--muted);font-size:.9rem}
+.qty{display:flex;align-items:center;gap:4px;grid-column:2;grid-row:1/3}
+.qty button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:transparent;cursor:pointer;font-size:1.1rem;color:var(--ink)}
+.empty{color:var(--muted);padding:24px 0}
+.cart-foot{border-top:2px dashed var(--stitch);padding-top:16px;display:grid;gap:12px}
+.total{display:flex;justify-content:space-between;font-weight:700;font-size:1.15rem}
+.note{font-size:.88rem;color:var(--muted);margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Lewati ke konten</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Sangkut, ke atas halaman">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 12c0-5 3-8 7-8s7 3 7 8" fill="none" stroke="#e8c547" stroke-width="2.5" stroke-linecap="round"/><rect x="5" y="12" width="22" height="16" rx="3" fill="#a8642c"/><path d="M8 16h16" stroke="#e8c547" stroke-width="1.6" stroke-dasharray="2 2"/></svg>
+      Sangkut
+    </a>
+    <nav class="nav" aria-label="Utama">
+      <a href="#koleksi">Koleksi</a>
+      <a href="#bahan">Bahan</a>
+      <a href="#rawat">Cara merawat</a>
+      <a href="#tanya">Tanya jawab</a>
+    </nav>
+    <button class="cart-btn" id="openCart" aria-haspopup="dialog">Keranjang <b id="count" aria-live="polite">0</b></button>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="h-hero" style="padding:0">
+  <div class="wrap">
+    <div>
+      <h1 id="h-hero">Dijahit untuk dipakai sepuluh tahun.</h1>
+      <p>Ransel, selempang, tote, dan dompet dari kanvas 16 oz dan kulit samak nabati. Dipotong dan dijahit oleh enam perajin di bengkel kami di Cigadung, Bandung.</p>
+      <div class="hero-cta">
+        <a class="btn btn--stitch" href="#koleksi">Lihat koleksi</a>
+        <a class="btn btn--ghost" href="#rawat">Tips merawat tas</a>
+      </div>
+      <ul class="hero-facts">
+        <li>Garansi jahitan seumur hidup</li>
+        <li>Ongkir gratis se-Jawa</li>
+        <li>Bisa grafir inisial</li>
+      </ul>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 400 440" role="img" aria-label="Ilustrasi ransel kulit cokelat dengan jahitan kuning yang sedang dijahit">
+        <defs>
+          <mask id="sewMask" class="sew-mask">
+            <path style="--len:1500" d="M96 150 H304 V392 H96 Z M120 220 H280 M140 300 H260 V360 H140 Z" fill="none" stroke="#fff" stroke-width="10"/>
+          </mask>
+        </defs>
+        <path d="M140 120c0-48 26-78 60-78s60 30 60 78" fill="none" stroke="#7a4520" stroke-width="16" stroke-linecap="round"/>
+        <rect x="80" y="120" width="240" height="290" rx="34" fill="#a8642c"/>
+        <path d="M80 210 q120 40 240 0 v-56 a34 34 0 0 0 -34 -34 H114 a34 34 0 0 0 -34 34 Z" fill="#8f5222"/>
+        <rect x="128" y="288" width="144" height="84" rx="14" fill="#8f5222"/>
+        <rect x="186" y="200" width="28" height="44" rx="5" fill="#e4e7e3"/>
+        <rect x="193" y="214" width="14" height="22" rx="3" fill="#8f5222"/>
+        <g mask="url(#sewMask)" fill="none" stroke="#e8c547" stroke-width="3" stroke-dasharray="9 7" stroke-linecap="round">
+          <path d="M96 150 H304 V392 H96 Z"/>
+          <path d="M120 220 H280"/>
+          <path d="M140 300 H260 V360 H140 Z"/>
+        </g>
+        <g class="needle" style="--p:path('M96 150 H304 V392 H96 Z M120 220 H280 M140 300 H260 V360 H140 Z')">
+          <line x1="0" y1="0" x2="0" y2="-38" stroke="#e4e7e3" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="0" cy="-33" rx="1.6" ry="4" fill="#1b2350"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="koleksi" aria-labelledby="h-kol">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-kol">Koleksi musim hujan 2026</h2>
+      <p class="lede">Semua tas dilapisi lilin lebah di bagian kanvas, jadi aman diterjang gerimis Bandung. Pilih warna, lalu tambahkan ke keranjang.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Saring kategori">
+      <button class="chip" aria-pressed="true" data-f="semua">Semua</button>
+      <button class="chip" aria-pressed="false" data-f="ransel">Ransel</button>
+      <button class="chip" aria-pressed="false" data-f="selempang">Selempang</button>
+      <button class="chip" aria-pressed="false" data-f="tote">Tote</button>
+      <button class="chip" aria-pressed="false" data-f="dompet">Dompet</button>
+    </div>
+    <p class="sr" id="filterStatus" aria-live="polite"></p>
+    <ul class="grid" id="grid"></ul>
+  </div>
+</section>
+
+<section class="materials" id="bahan" aria-labelledby="h-bahan">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-bahan">Tiga bahan, tidak lebih</h2>
+      <p class="lede">Bahan sedikit berarti mudah diperbaiki. Kalau satu bagian rusak, kami ganti bagian itu saja, bukan seluruh tas.</p>
+    </div>
+    <div class="mat-grid">
+      <article class="mat">
+        <svg viewBox="0 0 300 120" aria-hidden="true"><rect width="300" height="120" rx="10" fill="#4f5b3a"/><g stroke="#3f4a2d" stroke-width="2">
+          <path d="M0 15h300M0 35h300M0 55h300M0 75h300M0 95h300M0 115h300"/><path d="M15 0v120M45 0v120M75 0v120M105 0v120M135 0v120M165 0v120M195 0v120M225 0v120M255 0v120M285 0v120" opacity=".6"/></g></svg>
+        <h3>Kanvas katun 16 oz</h3>
+        <p>Ditenun rapat di Majalaya, lalu kami lapisi lilin lebah dan parafin. Tahan cipratan air dan makin lembut setelah setahun dipakai.</p>
+      </article>
+      <article class="mat">
+        <svg viewBox="0 0 300 120" aria-hidden="true"><defs><radialGradient id="lg" cx=".3" cy=".3" r="1"><stop offset="0" stop-color="#c27c40"/><stop offset="1" stop-color="#8f5222"/></radialGradient></defs><rect width="300" height="120" rx="10" fill="url(#lg)"/><rect x="10" y="10" width="280" height="100" rx="6" fill="none" stroke="#e8c547" stroke-width="2" stroke-dasharray="8 6"/></svg>
+        <h3>Kulit sapi samak nabati</h3>
+        <p>Disamak dengan ekstrak kulit kayu di Garut, tanpa krom. Warnanya menggelap pelan-pelan mengikuti cara kamu memakainya.</p>
+      </article>
+      <article class="mat">
+        <svg viewBox="0 0 300 120" aria-hidden="true"><rect width="300" height="120" rx="10" fill="#e4e7e3" stroke="#c5cac4"/><circle cx="80" cy="60" r="30" fill="none" stroke="#8a7a52" stroke-width="10"/><rect x="160" y="34" width="70" height="52" rx="6" fill="none" stroke="#8a7a52" stroke-width="10"/><path d="M195 34v52" stroke="#8a7a52" stroke-width="6"/></svg>
+        <h3>Kuningan padat</h3>
+        <p>Gesper, ring, dan paku keling dari kuningan utuh, bukan besi berlapis. Tidak berkarat dan bisa dipoles lagi kalau kusam.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-proses">
+  <div class="wrap proc">
+    <div class="sec-head" style="display:block">
+      <h2 id="h-proses">Dari lembar kulit ke punggungmu</h2>
+      <p class="lede" style="margin-top:14px">Satu ransel butuh sekitar 9 jam kerja tangan. Satu perajin mengerjakan satu tas dari awal sampai akhir, dan namanya tertulis di label dalam.</p>
+    </div>
+    <ol class="steps">
+      <li><div><h3>Memotong pola</h3><p>Pola dijiplak ke kulit dan kanvas, lalu dipotong dengan pisau tangan supaya serat kulit terbaca dan bagian yang cacat bisa dihindari.</p><span class="time">± 1,5 jam</span></div></li>
+      <li><div><h3>Menjahit pelana</h3><p>Bagian kulit dijahit dengan teknik saddle stitch memakai dua jarum dan benang lilin. Kalau satu benang putus, jahitan tidak akan terurai.</p><span class="time">± 4 jam</span></div></li>
+      <li><div><h3>Merapikan tepi</h3><p>Tepi kulit diampelas, diberi tokonole, lalu digosok dengan kayu sampai licin mengilap dan tidak berserabut.</p><span class="time">± 2 jam</span></div></li>
+      <li><div><h3>Cek dan beri nama</h3><p>Setiap jahitan ditarik dan dicek satu per satu. Perajin menulis namanya dan tanggal selesai di label dalam sebelum tas dikemas.</p><span class="time">± 1,5 jam</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="care" id="rawat" aria-labelledby="h-rawat">
+  <div class="wrap">
+    <h2 id="h-rawat">Cara merawat tas kulit dan kanvas</h2>
+    <p class="lede" style="margin-top:14px">Lima kebiasaan kecil yang bikin tas tetap bagus belasan tahun. Simpan halaman ini, atau tunjukkan ke teman yang tasnya sering jamuran.</p>
+    <div class="care-list">
+      <article class="care-card"><h3>Kena hujan? Keringkan di tempat teduh</h3><p>Lap airnya, isi tas dengan kertas koran supaya bentuknya terjaga, lalu angin-anginkan. Jangan dijemur di bawah matahari atau pakai hair dryer.</p><span class="dont">Panas langsung bikin kulit kaku dan retak.</span></article>
+      <article class="care-card"><h3>Oles minyak kulit tiap 3–4 bulan</h3><p>Ambil sedikit leather balm di kain katun, oles tipis memutar, diamkan 15 menit, lalu gosok sampai kering. Cukup seukuran biji jagung untuk satu dompet.</p><span class="dont">Terlalu banyak minyak bikin kulit lengket dan menarik debu.</span></article>
+      <article class="care-card"><h3>Lapisi ulang lilin kanvas setahun sekali</h3><p>Kalau air sudah tidak lagi menggelinding di permukaan kanvas, gosok batang lilin ke kain lalu hangatkan pelan dengan setrika di atas kain pelapis.</p><span class="dont">Jangan cuci kanvas berlilin di mesin cuci.</span></article>
+      <article class="care-card"><h3>Simpan di kantong kain, bukan plastik</h3><p>Kulit perlu bernapas. Plastik menahan lembap dan memancing jamur, apalagi di kota yang udaranya basah seperti Bogor dan Bandung.</p><span class="dont">Selipkan kapur barus atau silica gel di lemari.</span></article>
+      <article class="care-card"><h3>Muncul jamur putih? Lap dengan cuka encer</h3><p>Campur cuka dan air 1 banding 1, lap dengan kain lembap, keringkan, lalu oles minyak kulit. Cara ini aman untuk kulit samak nabati.</p><span class="dont">Hindari alkohol dan tisu basah yang wangi.</span></article>
+      <article class="care-card"><h3>Jahitan lepas? Kirim ke kami</h3><p>Kirim tas Sangkut kamu ke bengkel, jahitannya kami perbaiki gratis seumur hidup. Kamu cukup bayar ongkos kirim satu arah.</p><span class="dont">Jangan digunting, nanti benangnya makin terurai.</span></article>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-kata">
+  <div class="wrap">
+    <h2 id="h-kata" style="margin-bottom:36px">Kata yang sudah memakai</h2>
+    <div class="quotes">
+      <blockquote><p>“Ransel Tampomas saya sudah ikut ke Rinjani dan Semeru. Kulitnya makin gelap, jahitannya masih rapat semua.”</p><footer>Rara, pendaki, Malang</footer></blockquote>
+      <blockquote><p>“Laptop 14 inci masuk pas, dan tasnya tetap terlihat rapi di kantor. Teman satu divisi akhirnya ikut beli.”</p><footer>Bima, analis data, Jakarta</footer></blockquote>
+      <blockquote><p>“Tali selempang saya putus karena tersangkut pintu angkot. Dikirim ke Bandung, seminggu kemudian pulang seperti baru.”</p><footer>Nadia, mahasiswi, Yogyakarta</footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="tanya" aria-labelledby="h-faq" style="padding-top:0">
+  <div class="wrap faq-wrap">
+    <h2 id="h-faq" style="margin-bottom:24px">Tanya jawab</h2>
+    <div>
+      <details><summary>Berapa lama pesanan dikirim?</summary><p>Tas yang tersedia dikirim 1–2 hari kerja dari Bandung. Untuk grafir inisial, tambah 2 hari. Estimasi sampai Jawa 2–3 hari, luar Jawa 4–7 hari.</p></details>
+      <details><summary>Apa yang ditanggung garansi seumur hidup?</summary><p>Jahitan yang lepas, gesper yang patah, dan resleting yang macet kami perbaiki gratis. Kerusakan karena terbakar, digigit hewan, atau sobek karena benda tajam kena biaya bahan saja.</p></details>
+      <details><summary>Kenapa warna kulit di foto berbeda dengan aslinya?</summary><p>Kulit samak nabati punya serat dan warna yang berbeda di tiap lembar, jadi tidak ada dua tas yang sama persis. Warnanya juga akan menggelap seiring pemakaian.</p></details>
+      <details><summary>Bisa bayar pakai apa?</summary><p>Transfer bank, QRIS, dan semua e-wallet utama. Untuk pesanan di atas Rp1.000.000 tersedia cicilan 0% tiga bulan lewat kartu kredit.</p></details>
+      <details><summary>Bisa tukar ukuran atau warna?</summary><p>Bisa, selama tas belum dipakai dan belum digrafir. Ajukan penukaran maksimal 7 hari setelah paket diterima.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="visit" aria-labelledby="h-visit">
+  <div class="wrap">
+    <div>
+      <h2 id="h-visit">Mampir ke bengkel</h2>
+      <p style="color:#cfd3e6;margin-top:14px;max-width:32em">Kamu bisa coba semua tas, lihat perajin bekerja, dan grafir inisial di tempat. Setiap Sabtu pagi ada kelas membuat dompet kartu selama 3 jam.</p>
+      <a class="btn btn--stitch" href="https://maps.google.com/?q=Cigadung+Bandung" target="_blank" rel="noopener" style="margin-top:12px">Buka peta</a>
+    </div>
+    <dl>
+      <dt>Alamat</dt><dd>Jl. Cigadung Raya Timur No. 18, Bandung 40191</dd>
+      <dt>Buka</dt><dd>Selasa–Minggu, 10.00–18.00</dd>
+      <dt>Kelas</dt><dd>Sabtu 09.00, Rp350.000 termasuk bahan</dd>
+      <dt>Kontak</dt><dd>halo@sangkut.id</dd>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 Sangkut. Merek fiktif, dibuat sebagai proyek portofolio.</span>
+    <span>Dijahit tangan di Bandung</span>
+  </div>
+</footer>
+
+<dialog class="cart" id="cart" aria-labelledby="h-cart">
+  <div class="cart-in">
+    <div class="cart-head"><h2 id="h-cart" style="font-size:1.6rem">Keranjang</h2><button class="x" id="closeCart" aria-label="Tutup keranjang">×</button></div>
+    <ul class="cart-list" id="cartList"></ul>
+    <div class="cart-foot">
+      <div class="total"><span>Total</span><span id="total">Rp0</span></div>
+      <a class="btn btn--ink" id="checkout" href="#" target="_blank" rel="noopener">Pesan lewat WhatsApp</a>
+      <p class="note">Pesananmu dikirim sebagai pesan WhatsApp ke admin. Kami balas dengan ongkir dan nomor rekening.</p>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const C = {cokelat:"#a8642c", hitam:"#2a2a2e", zaitun:"#4f5b3a", indigo:"#2c3772", pasir:"#c9a77a"};
+  const products = [
+    {id:"tampomas", n:"Ransel Tampomas", k:"ransel", s:"22 liter · kanvas + kulit", p:689000, c:["zaitun","cokelat","hitam"], t:"Terlaris"},
+    {id:"braga", n:"Ransel Kerja Braga", k:"ransel", s:"Muat laptop 14 inci", p:749000, c:["hitam","indigo"]},
+    {id:"dago", n:"Selempang Dago", k:"selempang", s:"Kulit penuh · 4 liter", p:389000, c:["cokelat","hitam"]},
+    {id:"cikapundung", n:"Selempang Cikapundung", k:"selempang", s:"Pas untuk HP & dompet", p:279000, c:["pasir","zaitun","indigo"], t:"Baru"},
+    {id:"pasarbaru", n:"Tote Pasar Baru", k:"tote", s:"Kanvas berlilin · 18 liter", p:249000, c:["pasir","zaitun"]},
+    {id:"asiaafrika", n:"Tote Kulit Asia Afrika", k:"tote", s:"Kulit penuh · ada ritsleting", p:829000, c:["cokelat","hitam"]},
+    {id:"sukajadi", n:"Dompet Lipat Sukajadi", k:"dompet", s:"6 slot kartu · saku koin", p:189000, c:["cokelat","hitam","indigo"]},
+    {id:"riau", n:"Dompet Kartu Riau", k:"dompet", s:"4 slot kartu · tipis 6 mm", p:129000, c:["cokelat","pasir"]}
+  ];
+  const rp = n => "Rp" + n.toLocaleString("id-ID");
+  const st = 'fill="none" stroke="#e8c547" stroke-width="2.5" stroke-dasharray="7 5" stroke-linecap="round"';
+  const art = (k, col) => {
+    const d = "rgba(0,0,0,.18)";
+    if (k === "ransel") return `<svg viewBox="0 0 200 240" aria-hidden="true"><path d="M70 60c0-28 13-44 30-44s30 16 30 44" fill="none" stroke="#5a3a1e" stroke-width="9" stroke-linecap="round"/><rect x="36" y="56" width="128" height="172" rx="22" fill="${col}"/><path d="M36 112q64 22 128 0V78a22 22 0 0 0-22-22H58a22 22 0 0 0-22 22z" fill="${d}"/><rect x="62" y="160" width="76" height="50" rx="8" fill="${d}"/><rect x="92" y="106" width="16" height="26" rx="3" fill="#e4e7e3"/><path d="M46 66h108v152H46z" ${st}/><path d="M70 168h60v34H70z" ${st}/></svg>`;
+    if (k === "selempang") return `<svg viewBox="0 0 200 240" aria-hidden="true"><path d="M40 120 L150 10" stroke="#5a3a1e" stroke-width="7" stroke-linecap="round"/><path d="M160 120 L60 20" stroke="#5a3a1e" stroke-width="7" stroke-linecap="round" opacity=".5"/><rect x="28" y="108" width="144" height="104" rx="18" fill="${col}"/><path d="M28 126a18 18 0 0 1 18-18h108a18 18 0 0 1 18 18v32H28z" fill="${d}"/><circle cx="100" cy="160" r="7" fill="#c9a24a"/><path d="M38 118h124v84H38z" ${st}/></svg>`;
+    if (k === "tote") return `<svg viewBox="0 0 200 240" aria-hidden="true"><path d="M70 92V60c0-20 13-32 30-32s30 12 30 32v32" fill="none" stroke="#5a3a1e" stroke-width="8" stroke-linecap="round"/><path d="M30 88h140l-10 136H40z" fill="${col}"/><rect x="62" y="88" width="16" height="40" fill="${d}"/><rect x="122" y="88" width="16" height="40" fill="${d}"/><path d="M40 100h120M45 214h110" ${st}/></svg>`;
+    return `<svg viewBox="0 0 200 240" aria-hidden="true"><rect x="22" y="70" width="156" height="108" rx="12" fill="${col}"/><path d="M22 82a12 12 0 0 1 12-12h132a12 12 0 0 1 12 12v24H22z" fill="${d}"/><rect x="40" y="118" width="60" height="38" rx="5" fill="${d}"/><path d="M32 80h136v88H32z" ${st}/></svg>`;
+  };
+
+  const grid = document.getElementById("grid");
+  grid.innerHTML = products.map(p => `
+    <li class="item" data-k="${p.k}">
+      <div class="swatch-stage">${p.t ? `<span class="tag">${p.t}</span>` : ""}<div class="art" data-art="${p.id}">${art(p.k, C[p.c[0]])}</div></div>
+      <h3>${p.n}</h3>
+      <p class="spec">${p.s}</p>
+      <div class="colors" role="group" aria-label="Warna ${p.n}">
+        ${p.c.map((c,i)=>`<button style="background:${C[c]}" aria-pressed="${i===0}" data-id="${p.id}" data-c="${c}" aria-label="${c}"></button>`).join("")}
+      </div>
+      <div class="row"><span class="price">${rp(p.p)}</span><button class="add" data-id="${p.id}">Tambah</button></div>
+    </li>`).join("");
+
+  const chosen = Object.fromEntries(products.map(p => [p.id, p.c[0]]));
+  grid.addEventListener("click", e => {
+    const sw = e.target.closest(".colors button");
+    if (sw) {
+      const p = products.find(x => x.id === sw.dataset.id);
+      chosen[p.id] = sw.dataset.c;
+      sw.parentElement.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === sw));
+      grid.querySelector(`[data-art="${p.id}"]`).innerHTML = art(p.k, C[sw.dataset.c]);
+      return;
+    }
+    const add = e.target.closest(".add");
+    if (add) {
+      addToCart(add.dataset.id, chosen[add.dataset.id]);
+      add.textContent = "Ditambahkan"; add.classList.add("done");
+      setTimeout(() => { add.textContent = "Tambah"; add.classList.remove("done"); }, 1400);
+    }
+  });
+
+  const chips = document.querySelectorAll(".chip"), status = document.getElementById("filterStatus");
+  chips.forEach(ch => ch.addEventListener("click", () => {
+    chips.forEach(c => c.setAttribute("aria-pressed", c === ch));
+    const f = ch.dataset.f; let n = 0;
+    grid.querySelectorAll(".item").forEach(it => { const show = f === "semua" || it.dataset.k === f; it.hidden = !show; if (show) n++; });
+    status.textContent = `Menampilkan ${n} produk`;
+  }));
+
+  // cart
+  let cart = [];
+  try { cart = JSON.parse(localStorage.getItem("sangkut-cart")) || []; } catch (_) {}
+  const save = () => { try { localStorage.setItem("sangkut-cart", JSON.stringify(cart)); } catch (_) {} };
+  const countEl = document.getElementById("count"), btn = document.getElementById("openCart");
+  const list = document.getElementById("cartList"), totalEl = document.getElementById("total"), co = document.getElementById("checkout");
+  function addToCart(id, c) {
+    const row = cart.find(r => r.id === id && r.c === c);
+    row ? row.q++ : cart.push({id, c, q:1});
+    save(); render();
+    btn.classList.remove("bump"); void btn.offsetWidth; btn.classList.add("bump");
+  }
+  function render() {
+    const n = cart.reduce((a, r) => a + r.q, 0);
+    countEl.textContent = n;
+    btn.setAttribute("aria-label", `Buka keranjang, ${n} barang`);
+    let total = 0;
+    list.innerHTML = cart.length ? cart.map((r, i) => {
+      const p = products.find(x => x.id === r.id); total += p.p * r.q;
+      return `<li><span class="nm">${p.n}</span><span class="meta">Warna ${r.c} · ${rp(p.p * r.q)}</span>
+        <span class="qty"><button data-i="${i}" data-d="-1" aria-label="Kurangi ${p.n}">−</button><span aria-label="Jumlah">${r.q}</span><button data-i="${i}" data-d="1" aria-label="Tambah ${p.n}">+</button></span></li>`;
+    }).join("") : `<li class="empty" style="display:block;border:0">Keranjang masih kosong. Pilih tas dari koleksi untuk mulai belanja.</li>`;
+    totalEl.textContent = rp(total);
+    const msg = "Halo Sangkut, saya mau pesan:\n" + cart.map(r => { const p = products.find(x => x.id === r.id); return `- ${p.n} (${r.c}) x${r.q}`; }).join("\n") + `\nTotal: ${rp(total)}`;
+    co.href = "https://wa.me/6281234567890?text=" + encodeURIComponent(msg);
+    co.setAttribute("aria-disabled", !cart.length);
+    co.style.opacity = cart.length ? 1 : .45;
+    co.style.pointerEvents = cart.length ? "auto" : "none";
+  }
+  list.addEventListener("click", e => {
+    const b = e.target.closest("button[data-i]"); if (!b) return;
+    const r = cart[+b.dataset.i]; r.q += +b.dataset.d;
+    if (r.q <= 0) cart.splice(+b.dataset.i, 1);
+    save(); render();
+  });
+  const dlg = document.getElementById("cart");
+  btn.addEventListener("click", () => dlg.showModal());
+  document.getElementById("closeCart").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  render();
+})();
+</script>
+</body>
+</html>
